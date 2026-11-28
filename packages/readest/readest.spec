@@ -2,7 +2,6 @@
 %global         __requires_exclude libcef.*
 
 %global         __provides_exclude_from ^/opt/%{app_name}/.*$
-%global         __requires_exclude_from ^/opt/%{app_name}/.*$
 %global         git_url https://github.com/%{name}/%{name}
 %global         app_name %%(v="%{name}"; echo "${v^}")
 %global         debug_package %nil
