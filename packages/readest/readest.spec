@@ -26,6 +26,7 @@ Source1:        %{app_name}.desktop
 BuildRequires:  nodejs nodejs-npm rustup gcc-c++ openssl-devel libsoup3-devel
 BuildRequires:  javascriptcoregtk4.1-devel webkit2gtk4.1-devel alsa-lib-devel
 BuildRequires:  gtk3-devel libayatana-appindicator-gtk3-devel libxdo-devel
+BuildRequires:  nspr-devel nss-util-devel nss-devel
 BuildRequires:  git mise clang-devel
 
 %description
