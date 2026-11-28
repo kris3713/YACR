@@ -2,7 +2,6 @@
 # Prevents syslog-ng from being required as a dependency
 %global         __requires_exclude libcef.*
 
-%global         __requires_exclude_from ^/opt/%{app_name}/.*$
 %global         __provides_exclude_from ^/opt/%{app_name}/.*$
 %endif
 
