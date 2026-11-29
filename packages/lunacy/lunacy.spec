@@ -1,3 +1,4 @@
+%global         __provides_exclude_from ^/opt/icons8/%{name}/.*$
 %global         app_name %%(v='%{name}'; echo "${v^}")
 %global         debug_package %nil
 
