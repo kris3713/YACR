@@ -7,7 +7,7 @@
 %global         debug_package %{nil}
 
 Name:           %{fullname}-%{pkg_arch}
-Version:        1.240.0.6
+Version:        1.241.0.0
 Release:        1%{?dist}
 Summary:        Cross-platform text and code editor
 
