@@ -48,6 +48,7 @@ Source14:       %{name}-snapshots
 Source15:       %{name}-source-tool
 Source16:       %{name}-sync-tool
 
+BuildRequires:  rpmdevtools
 BuildRequires:  nodejs nodejs-npm git dotnet-sdk-10.0
 Requires:       gtk-update-icon-cache systemd
 
