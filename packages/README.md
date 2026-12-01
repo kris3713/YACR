@@ -20,7 +20,6 @@
 * `cudatext-qt5`
 * `cudatext-qt6`
 * `cudatext`
-* `detect-it-easy`
 * `devtoys-cli`
 * `devtoys`
 * `dnscrypt-proxy`
