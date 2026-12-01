@@ -1,9 +1,7 @@
 # rpmbuild keeps adding this non-existant requirement
 %global         __requires_exclude liblttng-ust.*
 
-%global         __provides_exclude_from ^%{_libdir}/%{name}/.*$
-%global         __provides_exclude_from ^%{_libdir}/%{name}-cli/.*$
-%global         __provides_exclude_from ^%{_libdir}/%{name}-agent/.*$
+%global         __provides_exclude_from ^%{_libdir}/.*$
 %global         __spec_install_post %nil
 %global         git_url https://github.com/%{name}/%{name}
 %global         head_version %%(echo %real_version | cut '-d_' -f1)
@@ -63,8 +61,8 @@ Conflicts:      %{name}-agent = %version
 %package        cli
 Summary:        This is the cli-only package for %name
 Requires:       systemd
-Conflicts:      %name = %version
-Conflicts:      %{name}-agent = %version
+Conflicts:      %name = %{version}-%{release}
+Conflicts:      %{name}-agent = %{version}-%{release}
 
 %description    cli %common_desc
 
@@ -72,8 +70,8 @@ Conflicts:      %{name}-agent = %version
 %package        agent
 Summary:        This is the agent-only package for %name
 Requires:       systemd
-Conflicts:      %name = %version
-Conflicts:      %{name}-cli = %version
+Conflicts:      %name = %{version}-%{release}
+Conflicts:      %{name}-cli = %{version}-%{release}
 
 %description    agent %common_desc
 
