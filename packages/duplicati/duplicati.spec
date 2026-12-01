@@ -4,6 +4,7 @@
 %global         __provides_exclude_from ^/opt/%{app_name}/.*$
 %global         __requires_exclude_from ^/opt/%{app_name}/runtimes/.*$
 %global         __spec_install_post %nil
+%global         git_url https://github.com/%{name}/%{name}
 %global         head_version %%(echo %real_version | cut '-d_' -f1)
 %global         real_version 2.4.1.2_stable_2026-11-30
 %global         app_name %%(v='%{name}'; echo "${v^}")
@@ -30,7 +31,7 @@ Summary:        Store securely encrypted backups in the cloud, or on remote file
 License:        MIT
 URL:            https://%{name}.com/
 
-Source0:        https://github.com/%{name}/%{name}/archive/refs/tags/v%{version_no_tilde}.tar.gz
+Source0:        %{git_url}/archive/refs/tags/v%{version_no_tilde}.tar.gz
 Source1:        %{name}-aescrypt
 Source2:        %{name}-autotune-tool
 Source3:        %{name}-autoupdater
