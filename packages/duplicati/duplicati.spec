@@ -6,6 +6,7 @@
 %global         git_url https://github.com/%{name}/%{name}
 %global         head_version %%(echo %real_version | cut '-d_' -f1)
 %global         real_version 2.4.1.2_stable_2026-11-30
+%global         app_id com.%{name}.app
 %global         app_name %%(v='%{name}'; echo "${v^}")
 %global         debug_package %nil
 
@@ -94,8 +95,8 @@ touch ./changelog-news.txt
 export UPDATER_KEYFILE="$(realpath ./testfile.key1)"
 dotnet run build Stable \
   --version=%head_version \
-  --disable-docker-push=true \
   --keep-builds=true \
+  --disable-docker-push=true \
   --disable-authenticode=true \
   --disable-signcode=true \
   --disable-notarize-signing=true \
@@ -173,6 +174,10 @@ done
 install -Dm 0644 "$SHARED_RESRCS/desktop/%{name}.desktop" \
   -t %{buildroot}%{_datadir}/applications
 
+# Install the metainfo file
+install -Dm 0644 "$SHARED_RESRCS/metainfo/%{app_id}.metainfo.xml" \
+  -t %{buildroot}%{_metainfodir}
+
 # Install the service:
 for service_file in "$FEDORA_RESRCS/systemd"/*.service; do
   install -Dm 0644 "$service_file" \
@@ -236,6 +241,7 @@ gtk-update-icon-cache %{_iconsdir}/hicolor &>/dev/null || :
 %{_bindir}/%{name}-sync-tool
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/pixmaps/%{name}.*
+%{_metainfodir}/%{app_id}.metainfo.xml
 %{_unitdir}/%{name}.service
 /etc/sysconfig/%{name}
 %license ./LICENSE
