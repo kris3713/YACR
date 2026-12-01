@@ -48,7 +48,6 @@ Source14:       %{name}-snapshots
 Source15:       %{name}-source-tool
 Source16:       %{name}-sync-tool
 
-BuildRequires:  rpmdevtools
 BuildRequires:  nodejs nodejs-npm git dotnet-sdk-10.0
 Requires:       gtk-update-icon-cache systemd
 
@@ -78,7 +77,10 @@ Conflicts:      %{name}-cli = %version
 
 %prep
 %autosetup -n ./%{name}-%{version_no_tilde}
-
+git init -q
+git remote add origin '%{git_url}.git' > /dev/null
+git fetch --tags --depth=1 2> /dev/null
+git checkout -fb 'v%{version_no_tilde}' 'v%{version_no_tilde}'
 
 %build
 export NUGET_PACKAGES="$(realpath ./.nuget_cache)"
