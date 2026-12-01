@@ -1,8 +1,9 @@
 # rpmbuild keeps adding this non-existant requirement
 %global         __requires_exclude liblttng-ust.*
 
-%global         __provides_exclude_from ^/opt/%{app_name}/.*$
-%global         __requires_exclude_from ^/opt/%{app_name}/runtimes/.*$
+%global         __provides_exclude_from ^%{_libdir}/%{name}/.*$
+%global         __provides_exclude_from ^%{_libdir}/%{name}-cli/.*$
+%global         __provides_exclude_from ^%{_libdir}/%{name}-agent/.*$
 %global         __spec_install_post %nil
 %global         git_url https://github.com/%{name}/%{name}
 %global         head_version %%(echo %real_version | cut '-d_' -f1)
