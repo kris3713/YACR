@@ -23,6 +23,7 @@
 * `devtoys-cli`
 * `devtoys`
 * `dnscrypt-proxy`
+* `duplicati`
 * `fastflix`
 * `figma-linux-arm64`
 * `figma-linux`
