@@ -1,6 +1,7 @@
 # rpmbuild keeps adding this non-existant requirement
 %global         __requires_exclude liblttng-ust.*
 
+%global         __provides_exclude_from ^/opt/%{real_name}/.*$
 %global         project %{org}.%{real_name}.GNOME
 %global         org %%(str="$(echo %app_id | cut '-d.' -f2)"; echo "${str^}")
 %global         app_id org.nickvision.tubeconverter
