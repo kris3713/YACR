@@ -1,5 +1,6 @@
-# rpmbuild keeps adding this non-existant requirement
+# rpmbuild keeps adding this non-existant/useless requirement
 %global         __requires_exclude liblttng-ust.*
+%global         __requires_exclude libmscordaccore.*
 
 %global         __provides_exclude_from ^%{_libdir}/.*$
 %global         __spec_install_post %nil
