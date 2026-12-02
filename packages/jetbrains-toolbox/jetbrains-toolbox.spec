@@ -7,7 +7,7 @@
 %global         debug_package %nil
 
 Name:           jetbrains-toolbox
-Version:        3.9.2.89815
+Version:        3.10.0.90010
 Release:        1%{?dist}
 Summary:        Manage your JetBrains IDEs and Tools the easy way
 
