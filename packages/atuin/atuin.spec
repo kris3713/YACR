@@ -13,7 +13,7 @@
 %endif
 
 Name:           atuin
-Version:        18.25.1
+Version:        18.26.0
 Release:        1%{?dist}
 Summary:        ✨ Magical shell history
 
