@@ -4,7 +4,7 @@
 %global         debug_package %nil
 
 Name:           %srcname
-Version:        6.3.2
+Version:        6.3.3
 Release:        1%{?dist}
 Summary:        %{app_name} is a handy GUI for encoding videos.
 
