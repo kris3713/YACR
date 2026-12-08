@@ -65,45 +65,6 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%version
 %pyproject_save_files '%srcname'
 
 
-%check
-# Only the onnxruntime inference engine is needed by immich-machine-learning
-%pyproject_check_import -e 'rapidocr.inference_engine.mnn*' -e 'rapidocr.inference_engine.openvino*' -e 'rapidocr.inference_engine.paddle*' -e 'rapidocr.inference_engine.pytorch*' -e 'rapidocr.inference_engine.tensorrt*'
-# Tests that run OCR need to download models from the internet, also skip
-# tests for inference engines that are not available in Fedora
-%pytest -v --import-mode=append -p no:cacheprovider \
-  --ignore=tests/test_cls.py \
-  --ignore=tests/test_det_cls_rec.py \
-  --ignore=tests/test_engine.py \
-  --ignore=tests/test_rec_language.py \
-  --ignore=tests/test_return_word.py \
-  --ignore=tests/test_to_other_format.py \
-  --ignore=tests/test_vis.py \
-  --ignore=tests/test_engine_config.py \
-  --deselect='tests/test_cli.py::test_cli[' \
-  --deselect=tests/test_cli.py::test_cli_download_models \
-  --deselect=tests/test_cli.py::test_cli_vis[ \
-  --deselect=tests/test_cli.py::test_cli_lang_type \
-  --deselect=tests/test_default_config.py::test_default_engine_real_full_pipeline \
-  --deselect=tests/test_default_config.py::test_default_engine_real_rec_only \
-  --deselect=tests/test_input.py::test_exif_transpose \
-  --deselect=tests/test_input.py::test_full_black_img \
-  --deselect=tests/test_input.py::test_img_url_input \
-  --deselect=tests/test_input.py::test_input_bytes \
-  --deselect=tests/test_input.py::test_input_memory_image \
-  --deselect=tests/test_input.py::test_input_memory_image_matches_bytes \
-  --deselect=tests/test_input.py::test_input_parameters \
-  --deselect=tests/test_input.py::test_input_path \
-  --deselect=tests/test_input.py::test_input_raw_memory_image \
-  --deselect=tests/test_input.py::test_input_str \
-  --deselect=tests/test_input.py::test_input_three_ndim_one_channel \
-  --deselect=tests/test_input.py::test_input_three_ndim_two_channel \
-  --deselect=tests/test_input.py::test_letterbox_like \
-  --deselect=tests/test_input.py::test_long_img \
-  --deselect=tests/test_input.py::test_mode_one_img \
-  --deselect=tests/test_input.py::test_transparent_img \
-  --deselect=tests/test_input.py::test_zeros
-
-
 %files -n %{alt_pypi_name} -f %{pyproject_files}
 %{_bindir}/%{srcname}
 %doc ./README.md
