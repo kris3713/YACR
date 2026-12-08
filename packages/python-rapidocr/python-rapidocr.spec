@@ -4,7 +4,7 @@
 %global         srcname %(v="%{repo_name}"; echo "${v,,}")
 
 Name:           python-%{srcname}
-Version:        3.10.0
+Version:        3.10.1
 Release:        1%{?dist}
 Summary:        Awesome OCR Library
 

@@ -1,7 +1,7 @@
 %global pypi_name pyinstaller-hooks-contrib
 
 Name:           python-%{pypi_name}
-Version:        2026.10
+Version:        2026.11
 Release:        1%{?dist}
 Summary:        Community maintained hooks for PyInstaller
 License:        APL, GPLv2
