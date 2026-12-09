@@ -36,6 +36,7 @@
 * `jopdf`
 * `jq`
 * `kuro`
+* `libunicode`
 * `lrcget`
 * `lunacy`
 * `maddy`
