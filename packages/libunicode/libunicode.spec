@@ -18,7 +18,7 @@ BuildRequires:  unicode-ucd
 BuildRequires:  pkgconfig(catch2)
 
 %description
-The goal of libunicode library is to bring painless unicode support to C++
+The goal of %{name} library is to bring painless unicode support to C++
 with simple and easy to understand APIs. The API naming conventions are chosen
 to look familiar to those using the C++ standard libary.
 
@@ -44,8 +44,8 @@ The %{name}-tools package contains tools about %{name}.
 
 %build
 %cmake \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DLIBUNICODE_UCD_DIR=/usr/share/unicode/ucd
+  -DCMAKE_BUILD_TYPE=Release \
+  -DLIBUNICODE_UCD_DIR=/usr/share/unicode/ucd
 %cmake_build
 
 
@@ -54,8 +54,8 @@ The %{name}-tools package contains tools about %{name}.
 
 
 %files
-%license LICENSE
-%doc README.md
+%license ./LICENSE
+%doc ./README.md
 %{_libdir}/libunicode*.so.0*
 
 %files devel
