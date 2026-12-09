@@ -13,6 +13,7 @@
 * `blobdrop`
 * `bluetui`
 * `capscroll`
+* `contour-terminal`
 * `cudatext-aarch64`
 * `cudatext-gtk2-aarch64`
 * `cudatext-gtk2`
