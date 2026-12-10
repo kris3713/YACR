@@ -47,7 +47,6 @@
 * `noctis`
 * `oh-my-posh`
 * `open-pdf-studio`
-* `p7zip`
 * `parabolic`
 * `pdfstudioviewer`
 * `picard`
