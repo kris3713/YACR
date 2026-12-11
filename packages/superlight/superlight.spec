@@ -2,7 +2,7 @@
 %global         debug_package %nil
 
 Name:           superlight
-Version:        1.0.5
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        System Monitor for Linux desktops
 
