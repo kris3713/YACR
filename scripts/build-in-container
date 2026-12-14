@@ -76,7 +76,7 @@ podman run -d \
   -v "$PROJECT_DIR:/project" \
   -v "$build_dir:/project/build" \
   --network=host \
-  ghcr.io/ultramarine-linux/ultramarine:44 \
+  docker.io/library/fedora:45 \
   sleep infinity
 # TODO: Update the image tag if availible ^
 
@@ -92,6 +92,18 @@ $PODMAN_EXEC_CMD sudo dnf config-manager \
 # Enable required COPR repos, install important pkgs
 $PODMAN_EXEC_CMD sudo dnf copr enable -y zliced13/YACR
 $PODMAN_EXEC_CMD sudo dnf copr enable -y scottames/mise
+$PODMAN_EXEC_CMD sudo dnf copr enable -y @go-sig/golang-rawhide
+
+# Enable important repos
+$PODMAN_EXEC_CMD sudo dnf install -y \
+  --nogpgcheck \
+  --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' \
+  terra-release
+$PODMAN_EXEC_CMD sudo dnf install -y \
+  "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" \
+  "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
+
+# Install important tools
 $PODMAN_EXEC_CMD sudo dnf install -y git rpmdevtools
 
 # Change the build directory again
