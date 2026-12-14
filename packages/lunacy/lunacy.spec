@@ -5,7 +5,7 @@
 %define         raw_github_url https://raw.githubusercontent.com/icons8/%{name}-docs
 
 Name:           lunacy
-Version:        15.0
+Version:        16.0
 Release:        2%{?dist}
 Summary:        UI/UX and Web Designer Tool
 
