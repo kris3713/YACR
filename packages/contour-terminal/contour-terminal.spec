@@ -11,6 +11,12 @@ URL:            http://%{name}.org/
 
 Source:         https://github.com/%{name}/%{head_name}/archive/refs/tags/v%{version}.tar.gz
 
+%if "%{fedora}" == "45"
+BuildRequires:  openssl3-devel
+%else
+BuildRequires:  openssl-devel
+%endif
+
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
 BuildRequires:  extra-cmake-modules
