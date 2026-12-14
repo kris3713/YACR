@@ -94,14 +94,15 @@ $PODMAN_EXEC_CMD sudo dnf copr enable -y zliced13/YACR
 $PODMAN_EXEC_CMD sudo dnf copr enable -y scottames/mise
 $PODMAN_EXEC_CMD sudo dnf copr enable -y @go-sig/golang-rawhide
 
-# Enable important repos
+# Install important repos
 $PODMAN_EXEC_CMD sudo dnf install -y \
   --nogpgcheck \
   --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' \
   terra-release
-$PODMAN_EXEC_CMD sudo dnf install -y \
+# shellcheck disable=SC2016
+$PODMAN_EXEC_CMD sh -xc 'sudo dnf install -y \
   "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" \
-  "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
+  "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"'
 
 # Install important tools
 $PODMAN_EXEC_CMD sudo dnf install -y git rpmdevtools
