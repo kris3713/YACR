@@ -1,5 +1,6 @@
-%global         repo_name %(v="$(echo %name | sed 's/-//')"; echo "${v^^}")
-%global         pkg_name %(echo %name | tr '-' '_')
+%global         alt_name %(v='%{repo_name}'; echo "${v,,}")
+%global         repo_name %%(v="$(echo %name | sed 's/-//')"; echo "${v^^}")
+%global         pypi_name %(echo %name | tr '-' '_')
 %global         debug_package %nil
 
 %global         _description %{expand:
@@ -16,7 +17,7 @@ Summary:        GTK UI for tlp
 License:        GPL-2.0-or-later
 URL:            https://github.com/d4nj1/%{repo_name}
 
-Source0:        %{pypi_source %{pkg_name}}
+Source0:        %pypi_source
 
 BuildArch:      noarch
 
@@ -30,7 +31,7 @@ BuildRequires:  python3dist(pyyaml)
 
 
 %prep
-%autosetup -n ./%{pkg_name}-%{version}
+%autosetup -n ./%{pypi_name}-%{version}
 
 
 %generate_buildrequires
@@ -44,7 +45,7 @@ BuildRequires:  python3dist(pyyaml)
 %install
 %pyproject_install
 # Automatically extracted from wheel
-%pyproject_save_files -l "$(v='%{repo_name}'; echo "${v,,}")"
+%pyproject_save_files -l %alt_name
 
 
 %check
@@ -52,7 +53,7 @@ BuildRequires:  python3dist(pyyaml)
 
 
 %files -f %pyproject_files
-%{_bindir}/tlpui
+%{_bindir}/%{alt_name}
 %doc ./README.md
 %license ./{LICENSE,COPYING}.md
 
