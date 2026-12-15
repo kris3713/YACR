@@ -73,7 +73,7 @@ rm -rf ./ext/_yaml.c
 
 %files -n %py_name -f %pyproject_files
 %doc ./CHANGES ./README.md ./examples
-
+%license ./LICENSE
 
 %changelog
 %autochangelog
