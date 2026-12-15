@@ -1,0 +1,61 @@
+%global         repo_name %(v="$(echo %name | sed 's/-//')"; echo "${v^^}")
+%global         pkg_name %(echo %name | tr '-' '_')
+%global         debug_package %nil
+
+%global         _description %{expand:
+A GTK-UI to change TLP configuration files easily. It has the aim
+to protect users from setting bad configuration and to deliver a
+basic overview of all the valid configuration values.
+}
+
+Name:           tlp-ui
+Version:        1.11.0
+Release:        1%{?dist}
+Summary:        GTK UI for tlp
+
+License:        GPL-2.0-or-later
+URL:            https://github.com/d4nj1/%{repo_name}
+
+Source0:        %{pypi_source %{pkg_name}}
+
+BuildArch:      noarch
+
+BuildRequires:  pkgconfig pkgconfig(python)
+BuildRequires:  python3dist(pip)
+BuildRequires:  python3dist(poetry-core)
+BuildRequires:  python3dist(pygobject)
+BuildRequires:  python3dist(pyyaml)
+
+%description %_description
+
+
+%prep
+%autosetup -n ./%{pkg_name}-%{version}
+
+
+%generate_buildrequires
+%pyproject_buildrequires
+
+
+%build
+%pyproject_wheel
+
+
+%install
+%pyproject_install
+# Automatically extracted from wheel
+%pyproject_save_files -l "$(v='%{repo_name}'; echo "${v,,}")"
+
+
+%check
+%pyproject_check_import -t
+
+
+%files -f %pyproject_files
+%{_bindir}/tlpui
+%doc ./README.md
+%license ./{LICENSE,COPYING}.md
+
+
+%changelog
+%autochangelog
