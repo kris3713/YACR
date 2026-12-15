@@ -49,7 +49,6 @@
 * `open-pdf-studio`
 * `parabolic`
 * `pdfstudioviewer`
-* `picard`
 * `picocrypt-ng`
 * `plezy`
 * `podman`
