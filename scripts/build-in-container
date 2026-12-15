@@ -101,8 +101,7 @@ $PODMAN_EXEC_CMD sudo dnf install -y \
   terra-release
 # shellcheck disable=SC2016
 $PODMAN_EXEC_CMD sh -xc 'sudo dnf install -y \
-  "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" \
-  "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"'
+  "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"'
 
 # Install important tools
 $PODMAN_EXEC_CMD sudo dnf install -y git rpmdevtools
