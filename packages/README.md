@@ -62,6 +62,7 @@
 * `python-pgsrip`
 * `python-pyinstaller-hooks-contrib`
 * `python-pyinstaller`
+* `python-pyyaml`
 * `python-rapidocr`
 * `python-reusables`
 * `python-trakit`
