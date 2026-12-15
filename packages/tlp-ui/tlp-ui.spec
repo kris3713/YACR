@@ -17,7 +17,7 @@ Summary:        GTK UI for tlp
 License:        GPL-2.0-or-later
 URL:            https://github.com/d4nj1/%{repo_name}
 
-Source:         %pypi_source
+Source0:        https://files.pythonhosted.org/packages/source/t/%{pypi_name}/%{pypi_name}-%{version}.tar.gz
 
 BuildArch:      noarch
 
