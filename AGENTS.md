@@ -49,7 +49,8 @@ Manual per-package maintenance:
 
 ## Environment quirks
 
-- `constants.fish` (sourced by every `update-script`) activates `scripts/.venv` and exports `VERSION_REGEX`, `ALPHA_NUM_VERSION_REGEX` and `ALPHA_NUM_VERSION_REGEX_EXTRA` — don't duplicate those regexes elsewhere. If the venv is missing, **every** `update-script` fails; `scripts/setup-python-env.sh` creates it (CI calls it first). `.envrc` also requires `uv` on PATH and exits 1 otherwise.
+- `direnv` + `.envrc` (direnv's bash/fish/zsh activation hooks) is the primary way the Python environment comes up: on entering the repo, direnv sources `.envrc`, which (requires `uv` on PATH — otherwise it `exit 1`s) creates `scripts/.venv` via `uv venv`, installs `scripts/requirements.txt` (lxml, requests, jsonpath-ng) and activates it — so the python helpers and `update-script`s run without any manual setup. If direnv isn't installed/trusted (`direnv allow` needed) or isn't on PATH, auto-activation won't happen — run `source ./scripts/setup-python-env.sh` (which does the same thing) before calling any `update-script` or `scripts/parse-*` helper.
+- `constants.fish` (sourced by every `update-script`) activates `scripts/.venv` and exports `VERSION_REGEX`, `ALPHA_NUM_VERSION_REGEX` and `ALPHA_NUM_VERSION_REGEX_EXTRA` — don't duplicate those regexes elsewhere. If the venv is missing, **every** `update-script` fails; `scripts/setup-python-env.sh` creates it (CI calls it first).
 - `scripts/parse-json`, `scripts/parse-xml`, `scripts/parse-html` take `<url> <regex> <jsonpath|xpath>` and print the extracted value on stdout; they use a `curl/8.23.0` user agent and (for GitHub API) a `GITHUB_TOKEN` env var.
 - `scripts/update-package-versions.sh` requires `fd`, `sd`, `rg`, `fish`; the CI env comes from `nix develop`. The `.envrc` + `setup-python-env.sh` + `pixi.toml` combo exists so that `uv` stays on conda-forge rather than nixpkgs.
 
