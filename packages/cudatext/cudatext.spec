@@ -7,7 +7,7 @@
 %global         debug_package %{nil}
 
 Name:           %{fullname}
-Version:        1.242.1.0
+Version:        1.242.1.2
 Release:        1%{?dist}
 Summary:        Cross-platform text and code editor
 
