@@ -8,7 +8,7 @@
 %global         debug_package %nil
 
 Name:           %(v="%{app_name}"; echo "${v,,}")
-Version:        1.12.3
+Version:        1.12.4
 Release:        1%{?dist}
 Summary:        %alt_name MP is a powerful, versatile and free image viewer, photo management, and image resizer software.
 
