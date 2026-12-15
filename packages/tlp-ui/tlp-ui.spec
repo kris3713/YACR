@@ -1,6 +1,6 @@
 %global         alt_name %(v='%{repo_name}'; echo "${v,,}")
 %global         repo_name %%(v="$(echo %name | sed 's/-//')"; echo "${v^^}")
-%global         pypi_name %(echo %name | tr '-' '_')
+%global         pypi_name %%(echo %name | tr '-' '_')
 %global         debug_package %nil
 
 %global         _description %{expand:
