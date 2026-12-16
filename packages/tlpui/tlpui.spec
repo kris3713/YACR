@@ -17,6 +17,7 @@ License:        GPL-2.0-or-later
 URL:            https://github.com/d4nj1/%{repo_name}
 
 Source0:        %pypi_source
+Source1:        %{url}/raw/refs/tags/%{name}-%{version}/%{name}.desktop
 
 BuildArch:      noarch
 
@@ -46,7 +47,7 @@ BuildRequires:  python3dist(pyyaml)
 # Automatically extracted from wheel
 %pyproject_save_files -l %name
 
-install -Dm 0644 ./%{name}.desktop \
+install -Dm 0644 %SOURCE1 \
   -t %{buildroot}%{_datadir}/applications
 
 %check
