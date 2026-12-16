@@ -1,6 +1,5 @@
-%global         alt_name %(v='%{repo_name}'; echo "${v,,}")
-%global         repo_name %%(v="$(echo %name | sed 's/-//')"; echo "${v^^}")
-%global         pypi_name %%(echo %name | tr '-' '_')
+%global         repo_name %(v='%{name}'; echo "${v^^}")
+%global         pypi_name tlp_ui
 %global         debug_package %nil
 
 %global         _description %{expand:
@@ -9,7 +8,7 @@ to protect users from setting bad configuration and to deliver a
 basic overview of all the valid configuration values.
 }
 
-Name:           tlp-ui
+Name:           tlpui
 Version:        1.11.0
 Release:        1%{?dist}
 Summary:        GTK UI for tlp
@@ -45,7 +44,7 @@ BuildRequires:  python3dist(pyyaml)
 %install
 %pyproject_install
 # Automatically extracted from wheel
-%pyproject_save_files -l %alt_name
+%pyproject_save_files -l %name
 
 
 %check
@@ -53,7 +52,7 @@ BuildRequires:  python3dist(pyyaml)
 
 
 %files -f %pyproject_files
-%{_bindir}/%{alt_name}
+%{_bindir}/%name
 %doc ./README.md
 %license ./{LICENSE,COPYING}.md
 
