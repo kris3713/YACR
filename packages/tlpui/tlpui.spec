@@ -52,7 +52,8 @@ BuildRequires:  python3dist(pyyaml)
 
 
 %files -f %pyproject_files
-%{_bindir}/%name
+%{_bindir}/%{name}
+%{_datadir}/applications/%{name}.desktop
 %doc ./README.md
 %license ./{LICENSE,COPYING}.md
 
