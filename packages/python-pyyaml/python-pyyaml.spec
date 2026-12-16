@@ -27,8 +27,6 @@ URL:            https://github.com/yaml/%{pkg_name}
 
 Source0:        %{pypi_source %{pkg_name}}
 
-BuildArch:      noarch
-
 BuildRequires:  pkgconfig pkgconfig(python)
 BuildRequires:  gcc-c++
 BuildRequires:  python3dist(pip)
