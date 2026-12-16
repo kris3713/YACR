@@ -83,7 +83,7 @@
 * `system-monitoring-center`
 * `tagrex`
 * `tixati`
-* `tlp-ui`
+* `tlpui`
 * `tux-manager`
 * `universal-android-debloater`
 * `winpodx`
