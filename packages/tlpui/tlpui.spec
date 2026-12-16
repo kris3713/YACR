@@ -46,6 +46,8 @@ BuildRequires:  python3dist(pyyaml)
 # Automatically extracted from wheel
 %pyproject_save_files -l %name
 
+install -Dm 0644 ./%{name}.desktop \
+  -t %{buildroot}%{_datadir}/applications
 
 %check
 %pyproject_check_import -t
