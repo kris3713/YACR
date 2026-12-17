@@ -4,6 +4,18 @@
 
 There is no language toolchain or test suite to run — "verification" means building a spec or running an `update-script`. Don't expect `make`/`npm test`/`pytest`; nothing of that sort exists.
 
+When asked to create a new package spec, follow `docs/creating-an-rpm-spec.md` — it is the agent-facing guide for authoring a spec. That guide wins over the verification notes above for spec creation: do not build or test unless the user explicitly asks.
+
+## Committing
+
+Any commit you make in this repository must be co-authored by the coding harness or coding agent you are running in. Add a `Co-authored-by:` line in the commit body identifying the agent you are running under. For OpenCode, use exactly:
+
+```txt
+Co-authored-by: opencode <noreply@opencode.ai>
+```
+
+For any other harness, substitute that harness's agent name and email. Do not guess — if the correct identity for your harness is unclear, ask the user first.
+
 ## Layout
 
 - `packages/<name>/` — the unit of work. A package dir contains:

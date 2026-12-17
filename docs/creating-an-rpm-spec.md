@@ -1,0 +1,181 @@
+# Creating an rpm spec file
+
+This document is a guide for **AI agents** creating a new package spec in this
+repository. Read it in full before writing anything, then follow it exactly.
+
+> **Scope: create only the spec file (and any committed files it references).**
+> Do **not** run builds, tests, linters, installs, or release/publish tooling —
+> no `just build-to-copr`, `just build-in-container`, `just test-update-script`,
+> `rpmbuild`, Copr pushes, or the update-scripts in `packages/*/update-script`.
+> Do **not** commit or push anything either. Do only the file creation, and
+> stop there. A human will review and run any verification afterwards. The
+> only exception is if the user **explicitly asks** you to build/test — in that
+> case, follow the user's request and nothing more.
+
+## What a package is
+
+The unit of work is one directory in `packages/`:
+
+```
+packages/<name>/
+├── <name>.spec            # required — the deliverable
+├── <name>.desktop         # optional — committed desktop file, referenced via Source1
+├── <icon files>           # optional — committed assets the spec installs
+└── update-script          # optional — DO NOT create one unless explicitly asked
+```
+
+- The directory name, the spec basename, and the rpm `Name:` must match exactly
+  (lowercase).
+- A multi-variant package (e.g. `cudatext`, `devtoys`) shares one `.desktop`
+  and `Conflicts:` list between its `<variant>.spec` files.
+- `packages/README.md` is **auto-generated** by CI (spec basenames +
+  `removed-packages.txt`). Never hand-edit it.
+
+## Conventions
+
+### Binary / GUI packages
+
+Most GUI/binary packages follow this layout (see `packages/cudatext/`,
+`packages/capscroll/`, `packages/devtoys/`):
+
+```spec
+%global         __provides_exclude_from ^/opt/%{app_name}/.*$
+%global         __requires_exclude_from ^/opt/%{app_name}/.*$
+%global         fullname <name>          # lowercase package name
+%global         app_name <AppName>       # display name (used for /opt/<AppName>)
+%global         debug_package %{nil}
+
+Name:           <name>                    # lowercase, matches dir + spec basename
+Version:        <upstream version>
+Release:        1%{?dist}
+Summary:        <one-line summary>
+
+License:        <SPDX license>
+URL:            <upstream URL>
+
+Source0:        <upstream release archive URL>
+Source1:        %{fullname}.desktop      # only if a committed .desktop file is used
+
+ExclusiveArch:  x86_64                   # omit only for noarch packages
+
+BuildRequires:  <build deps>
+Requires:       <runtime deps>           # optional
+
+%description
+<paragraph describing the app>
+
+%prep
+%setup -q -n ./%{fullname}               # adjust -n if the archive's top dir differs
+
+%install
+%__rm -rf %{buildroot}
+%__install -d %{buildroot}{/opt/%{app_name},%{_bindir},%{_datadir}/applications}
+# ... install files into /opt/%{app_name} ...
+%__install -D -m 0644 %{SOURCE1} -t %{buildroot}%{_datadir}/applications
+%__ln_s /opt/%{app_name}/<binary> %{buildroot}%{_bindir}/<binary>
+# install the icon:
+# %__install -D -m 0644 <icon> %{buildroot}%{_iconsdir}/hicolor/512x512/apps/<name>.png
+
+%files
+/opt/%{app_name}
+%{_bindir}/<binary>
+%{_datadir}/applications/%{fullname}.desktop
+%{_iconsdir}/hicolor/512x512/apps/<name>.png
+%license <license file>
+
+%changelog
+%autochangelog
+```
+
+Notes:
+
+- Install into `/opt/<AppName>/` — not into `/usr`. Keep `%__provides_exclude_from` /
+  `%__requires_exclude_from` so rpm does not see the contents of `/opt/...` as
+  package files.
+- ExclusiveArch `x86_64` is the norm for binary GUI/binary apps. A few packages
+  may differ; when unsure, match the closest real example in `packages/`.
+- For plain binary packages that install to system dirs (like the `jq` example),
+  skip the `/opt` layout and symlink dance — install normally under `%_bindir`
+  and `%files` accordingly. There is no single mandatory layout; follow the
+  closest matching package as the template.
+- `%license` belongs in `%files`. Add `%doc` for documentation files shipped in
+  the archive if appropriate.
+- The `%changelog` + `%autochangelog` pair is **required** (add
+  `scripts/add-changelog-to-specs` never touches it — just include it in the new
+  spec).
+
+### Python packages
+
+See `packages/python-click/` and `packages/tlpui/`. Conventions:
+
+- Name: `python-<pypi_name>` (rpm name, directory name, spec basename).
+- `Epoch: 1` — always present for python packages.
+- No `ExclusiveArch`; `BuildArch: noarch`.
+- `Source0: %pypi_source` (with `%pypi_source` expansion from the `pypi_name`
+  global — the repo uses `%global pypi_name <pypi name>` and
+  `%global python_name python3-<pypi_name>`).
+- `%pyproject_buildrequires` + `%build %pyproject_wheel` +
+  `%install %pyproject_install` + `%pyproject_save_files`.
+- `%package -n %python_name` for the payload subpackage (`python3-<name>`).
+- `%changelog` + `%autochangelog` at the end.
+
+### Variant specs (one package, multiple variants)
+
+See `packages/cudatext/`, `packages/devtoys/`, `packages/figma-linux/`.
+
+- One shared `.desktop` file in the package directory, referenced as
+  `Source1: %{fullname}.desktop`.
+- Each variant spec is a copy of the base spec that differs only in:
+  `%global`s (name/variant/arch), `Requires:`, the rpm `Name:` (mirrors the
+  spec filename, e.g. `cudatext-qt5`), and the `Conflicts:` list (every other
+  variant).
+- Keep variants in sync: if you touch one, mirror the same change into the
+  others.
+
+### The `.desktop` file
+
+Committed in the package directory and referenced from the spec via
+`Source1: %{fullname}.desktop` (the build copies non-spec files into
+`build/SOURCES/` — remember basename-only, so no two packages may reuse a
+filename). Convention:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=<AppName>
+Comment=<summary>
+Exec=<name>
+Terminal=false
+Categories=<category>
+Icon=<name>
+```
+
+`Exec` must resolve via the symlink installed in `%_bindir`. Icon names usually
+match the rpm name (see the 512x512 apps icon above).
+
+## Version
+
+Set `Version:` to the latest upstream release. Determine it from the project's
+releases (the source/tag you were asked to target) — do not invent or copy a
+stale number. Upstream version bumps are handled later by the CI `update-script`;
+do not guess or "bump" versions yourself.
+
+## What you must NOT do
+
+- Do not run `just build-to-copr`, `just build-in-container`, `rpmbuild`,
+  `just test-update-script`, or anything that downloads/builds/tests. The spec
+  is verified by CI or on request, never by you.
+- Do not edit `packages/README.md` — it is auto-generated.
+- Do not create or modify `update-script` unless asked. (If you are asked, it
+  must follow the contract documented in `AGENTS.md`: source
+  `../constants.fish`, query the upstream version URL with
+  `scripts/parse-json`/`parse-xml`/`parse-html`, rewrite every `Version:` line
+  in the directory, and `exit 1` loudly on failure.)
+- Do not edit other packages' specs or files.
+- Do not commit, push, or open pull requests unless asked.
+
+## After creating the spec
+
+Stop. Report what you created and what is intentionally missing (e.g. an
+`update-script` was not created). Verification and any commits belong to a
+human (or to the explicit user request).
