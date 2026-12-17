@@ -9,7 +9,7 @@
 %endif
 
 Name:           dnscrypt-proxy
-Version:        2.1.21
+Version:        2.1.22
 Release:        4%{?dist}
 Summary:        Flexible DNS proxy, with support for encrypted DNS protocols
 
