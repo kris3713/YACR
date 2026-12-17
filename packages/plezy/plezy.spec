@@ -18,7 +18,8 @@ Source0:        https://github.com/edde746/%{name}/archive/refs/tags/%{version}.
 
 # `flutter` is provided by `mise`
 BuildRequires:  mise
-BuildRequires:  git cmake clang ninja-build glib2-devel gtk3-devel
+BuildRequires:  git which
+BuildRequires:  cmake clang ninja-build glib2-devel gtk3-devel
 BuildRequires:  mpv-devel libcurl-devel libevdev-devel java-25-openjdk-devel
 Requires:       glib2 gtk3 mpv-libs libcurl libevdev
 

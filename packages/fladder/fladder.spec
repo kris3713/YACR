@@ -19,10 +19,10 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 
 # `flutter` is provided by `mise`
 BuildRequires:  mise
-BuildRequires:  git cmake clang ninja-build glib2-devel gtk3-devel
+BuildRequires:  git jq which
+BuildRequires:  cmake clang ninja-build glib2-devel gtk3-devel
 BuildRequires:  mpv-devel libcurl-devel libevdev-devel
-BuildRequires:  jq
-Requires:       glib2 gtk3 mpv-libs libcurl libevdev
+Requires:       mpv-libs libcurl libevdev glib2 gtk3
 
 ExclusiveArch:  x86_64
 

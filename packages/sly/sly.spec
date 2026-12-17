@@ -19,7 +19,9 @@ Source0:        %{git_url}/archive/v%{version}.tar.gz
 
 # `flutter` is provided by `mise`
 BuildRequires:  mise
-BuildRequires:  git cmake clang ninja-build glib2-devel gtk3-devel
+BuildRequires:  git which
+BuildRequires:  cmake clang ninja-build glib2-devel gtk3-devel
+Requires:       glib2 gtk3
 
 ExclusiveArch:  x86_64
 
