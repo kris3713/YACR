@@ -26,7 +26,7 @@ This repository is set up so that AI agents can author new packages. To have an 
 spec file, give it the following prompt:
 
 ```txt
-I want to package <source-url>/<app-homepage> as an rpm package. Follow the instuctions in docs/creating-an-rpm-spec.md as per the instructions in AGENTS.md
+I want to package <source-url>/<app-homepage> as an rpm package
 ```
 
 The agent is instructed to create only the spec file (and any committed files it references) — it will not
