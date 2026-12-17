@@ -4,13 +4,16 @@ This document is a guide for **AI agents** creating a new package spec in this
 repository. Read it in full before writing anything, then follow it exactly.
 
 > **Scope: create only the spec file (and any committed files it references).**
-> Do **not** run builds, tests, linters, installs, or release/publish tooling —
-> no `just build-to-copr`, `just build-in-container`, `just test-update-script`,
-> `rpmbuild`, Copr pushes, or the update-scripts in `packages/*/update-script`.
-> Do **not** commit or push anything either. Do only the file creation, and
-> stop there. A human will review and run any verification afterwards. The
-> only exception is if the user **explicitly asks** you to build/test — in that
-> case, follow the user's request and nothing more.
+> Do **not** run builds, tests, linters, installs, or release/publish tooling on
+> your own initiative — no `just build-to-copr`, `just build-in-container`,
+> `just test-update-script`, `rpmbuild`, Copr pushes, or the update-scripts in
+> `packages/*/update-script`. Do **not** commit or push anything either. After
+> creating the spec, **ask the user** whether they want you to test the package
+> by building it with `just build-in-container <pkg-name>`, or whether they
+> would rather build it themselves — and follow their answer. A human will
+> review and run any other verification afterwards. The only exception is if
+> the user **explicitly asks** you to build/test — in that case, follow the
+> user's request and nothing more.
 
 ## What a package is
 
@@ -192,9 +195,11 @@ do not guess or "bump" versions yourself.
 
 ## What you must NOT do
 
-- Do not run `just build-to-copr`, `just build-in-container`, `rpmbuild`,
-  `just test-update-script`, or anything that downloads/builds/tests. The spec
-  is verified by CI or on request, never by you.
+- Do not run builds, `just build-to-copr`, `just build-in-container`,
+  `rpmbuild`, `just test-update-script`, or anything that downloads/builds/tests
+  on your own initiative. The only build you may run is `just build-in-container
+  <pkg-name>`, and only with the user's explicit go-ahead — ask first (see the
+  "After creating the spec" section). Nothing else gets built or tested by you.
 - Do not use a precompiled binary just because it is easier — building from source is the default; precompiled binaries are the exception (see the source-vs-binary section).
 - Do not edit `packages/README.md` — it is auto-generated.
 - Do not create or modify `update-script` unless asked. (If you are asked, it
@@ -210,5 +215,14 @@ do not guess or "bump" versions yourself.
 Stop. Report what you created and what is intentionally missing (e.g. an
 `update-script` was not created), and state explicitly whether the spec builds
 from source or installs a precompiled binary — the latter must be the exception,
-with the reason given. Verification and any commits belong to a human (or to the
-explicit user request).
+with the reason given. Then ask the user, via a question:
+
+- may you build the package now via `just build-in-container <pkg-name>` so you
+  can smoke-test it, or
+- would the user rather build it themselves?
+
+If the user says no (or would rather build it themselves), **do not build** —
+leave verification to them and stop. If the user says yes, run exactly
+`just build-in-container <pkg-name>` and stop there — no commits, no pushes,
+nothing else. Commits and anything beyond the build belong to a human or to the
+explicit user request.
