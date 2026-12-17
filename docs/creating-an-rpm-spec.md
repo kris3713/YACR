@@ -112,7 +112,14 @@ ln -sv /opt/%{app_name}/<binary> %{buildroot}%{_bindir}/<binary>
 
 Notes:
 
-- Install into `/opt/<AppName>/` — not into `/usr`.
+- Install into `/opt/<AppName>/` — not into `/usr` — when the app ships its files
+  as a directory. If the GUI package is distributed as a **single binary**,
+  do **not** create an `/opt/<AppName>/` directory: install the binary directly
+  into `%{_bindir}` (and supporting files like the `.desktop`, icon, and
+  polkit/`metainfo` files into their standard locations), like
+  `packages/jdsystemmonitor/jdsystemmonitor.spec` does. For such specs, the
+  `%__provides_exclude_from` / `%__requires_exclude_from` excludes target the
+  bindir binary (e.g. `^%{_bindir}/%{name}$`) rather than `/opt`.
   - For Electron, Tauri-CEF, and similar packages,
     use `%__provides_exclude_from` / `%__requires_exclude_from`
     so rpmbuild does not create redundant Provides and Requires
