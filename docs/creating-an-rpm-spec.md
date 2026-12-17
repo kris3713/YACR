@@ -112,11 +112,11 @@ ln -sv /opt/%{app_name}/<binary> %{buildroot}%{_bindir}/<binary>
 
 Notes:
 
-- Install into `/opt/<AppName>/` — not into `/usr`. Keep `%__provides_exclude_from` /
-  `%__requires_exclude_from` so rpm does not see the contents of `/opt/...` as
-  package files.
-- ExclusiveArch `x86_64` is the norm for binary GUI/binary apps. A few packages
-  may differ; when unsure, match the closest real example in `packages/`.
+- Install into `/opt/<AppName>/` — not into `/usr`.
+  - For Electron, Tauri-CEF, and similar packages,
+    use `%__provides_exclude_from` / `%__requires_exclude_from`
+    so rpmbuild does not create redundant Provides and Requires
+    for the package.
 - For plain binary packages that install to system dirs (like the `jq` example),
   skip the `/opt` layout and symlink dance — install normally under `%_bindir`
   and `%files` accordingly. There is no single mandatory layout; follow the
