@@ -147,7 +147,7 @@ See `packages/python-click/` and `packages/tlpui/`. Conventions:
 See `packages/cudatext/`, `packages/devtoys/`, `packages/figma-linux/`.
 
 - One shared `.desktop` file in the package directory, referenced as
-  `Source1: %{fullname}.desktop`.
+  `Source1: %{name}.desktop`.
 - Each variant spec is a copy of the base spec that differs only in:
   `%global`s (name/variant/arch), `Requires:`, the rpm `Name:` (mirrors the
   spec filename, e.g. `cudatext-qt5`), and the `Conflicts:` list (every other
@@ -158,7 +158,7 @@ See `packages/cudatext/`, `packages/devtoys/`, `packages/figma-linux/`.
 ### The `.desktop` file
 
 Committed in the package directory and referenced from the spec via
-`Source1: %{fullname}.desktop` (the build copies non-spec files into
+`Source1: %{name}.desktop` (the build copies non-spec files into
 `build/SOURCES/` — remember basename-only, so no two packages may reuse a
 filename). Convention:
 
