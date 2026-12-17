@@ -62,9 +62,6 @@ Most GUI/binary packages follow this layout (see `packages/cudatext/`,
 `packages/capscroll/`, `packages/devtoys/`):
 
 ```spec
-%global         __provides_exclude_from ^/opt/%{app_name}/.*$
-%global         __requires_exclude_from ^/opt/%{app_name}/.*$
-%global         fullname <name>          # lowercase package name
 %global         app_name <AppName>       # display name (used for /opt/<AppName>)
 %global         debug_package %{nil}
 
@@ -79,7 +76,7 @@ URL:            <upstream URL>
 Source0:        <source archive URL>
                 # building from source is the default — only use a precompiled
                 # binary archive here when building from source is impossible
-Source1:        %{fullname}.desktop      # only if a committed .desktop file is used
+Source1:        %{name}.desktop      # only if a committed .desktop file is used
 
 ExclusiveArch:  x86_64                   # omit only for noarch packages
 
@@ -90,23 +87,24 @@ Requires:       <runtime deps>           # optional
 <paragraph describing the app>
 
 %prep
-%setup -q -n ./%{fullname}               # adjust -n if the archive's top dir differs
+%setup -q -n ./%{name}-%{version}        # adjust -n if the archive's top dir differs
 
 %install
-%__rm -rf %{buildroot}
-%__install -d %{buildroot}{/opt/%{app_name},%{_bindir},%{_datadir}/applications}
+rm -rf %{buildroot}
+install -d %{buildroot}{/opt/%{app_name},%{_bindir},%{_datadir}/applications}
 # ... install files into /opt/%{app_name} ...
-%__install -D -m 0644 %{SOURCE1} -t %{buildroot}%{_datadir}/applications
-%__ln_s /opt/%{app_name}/<binary> %{buildroot}%{_bindir}/<binary>
+install -D -m 0644 %{SOURCE1} -t %{buildroot}%{_datadir}/applications
+ln -sv /opt/%{app_name}/<binary> %{buildroot}%{_bindir}/<binary>
 # install the icon:
 # %__install -D -m 0644 <icon> %{buildroot}%{_iconsdir}/hicolor/512x512/apps/<name>.png
 
 %files
 /opt/%{app_name}
 %{_bindir}/<binary>
-%{_datadir}/applications/%{fullname}.desktop
+%{_datadir}/applications/%{name}.desktop
 %{_iconsdir}/hicolor/512x512/apps/<name>.png
 %license <license file>
+%doc # Files like README.md, CHANGES.md, and SECURITY should go here.
 
 %changelog
 %autochangelog
