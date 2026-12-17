@@ -43,10 +43,10 @@ export MISE_GLOBAL_CONFIG_FILE=''
 export MISE_CACHE_DIR="$(realpath ./.mise_cache)"
 export MISE_DATA_DIR="$(realpath ./.mise_data)"
 export PUB_CACHE="$(realpath ./.pub-cache)"
-mise install "vfox:mise-plugins/vfox-flutter@$flutter_version"
+mise install "vfox:jdx/vfox-flutter@$flutter_version"
 
 # Modify $PATH
-export PATH="$(mise where "vfox:mise-plugins/vfox-flutter@$flutter_version")/bin:$PATH"
+export PATH="$(mise where "vfox:jdx/vfox-flutter@$flutter_version")/bin:$PATH"
 
 # Build the application
 unset CFLAGS CXXFLAGS LDFLAGS
