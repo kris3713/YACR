@@ -66,7 +66,7 @@ Most GUI/binary packages follow this layout (see `packages/cudatext/`,
 
 ```spec
 %global         app_name <AppName>       # display name (used for /opt/<AppName>)
-%global         debug_package %{nil}
+%global         debug_package %nil
 
 Name:           <name>                    # lowercase, matches dir + spec basename
 Version:        <upstream version>
