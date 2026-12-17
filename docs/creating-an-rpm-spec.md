@@ -31,6 +31,29 @@ packages/<name>/
 - `packages/README.md` is **auto-generated** by CI (spec basenames +
   `removed-packages.txt`). Never hand-edit it.
 
+## Building from source vs. precompiled binaries
+
+**Always prioritize building from source.** Check the project's release page and
+published artifacts first: if upstream publishes a source archive (a `.tar.gz` /
+`.tar.xz` of the tree, or an auto-generated source tarball), the spec must build
+from it — `%prep` → `%build` → `%install`, exactly like the skeleton below. This
+is the default for every binary/GUI package.
+
+Use a **precompiled binary** in `Source0` — with no `%build` step — **only** when
+building from source is impossible or genuinely infeasible, for example:
+
+- the project publishes no source at all (closed-source/proprietary vendors), or
+- the only published artifacts are precompiled (e.g. a vendor-published zip/tarball
+  of a prebuilt binary) and there is no viable source to build.
+
+In that fallback case, install the vendor's prebuilt archive directly into
+`/opt/<AppName>/` — see `packages/devtoys/devtoys-cli.spec` (a portable zip of a
+prebuilt binary with no `%build`).
+
+If you cannot tell whether a source archive is available, **still prefer source** —
+do not default to a precompiled binary. State your decision and the reason in
+your final report.
+
 ## Conventions
 
 ### Binary / GUI packages
@@ -53,7 +76,9 @@ Summary:        <one-line summary>
 License:        <SPDX license>
 URL:            <upstream URL>
 
-Source0:        <upstream release archive URL>
+Source0:        <source archive URL>
+                # building from source is the default — only use a precompiled
+                # binary archive here when building from source is impossible
 Source1:        %{fullname}.desktop      # only if a committed .desktop file is used
 
 ExclusiveArch:  x86_64                   # omit only for noarch packages
@@ -165,6 +190,7 @@ do not guess or "bump" versions yourself.
 - Do not run `just build-to-copr`, `just build-in-container`, `rpmbuild`,
   `just test-update-script`, or anything that downloads/builds/tests. The spec
   is verified by CI or on request, never by you.
+- Do not use a precompiled binary just because it is easier — building from source is the default; precompiled binaries are the exception (see the source-vs-binary section).
 - Do not edit `packages/README.md` — it is auto-generated.
 - Do not create or modify `update-script` unless asked. (If you are asked, it
   must follow the contract documented in `AGENTS.md`: source
@@ -177,5 +203,7 @@ do not guess or "bump" versions yourself.
 ## After creating the spec
 
 Stop. Report what you created and what is intentionally missing (e.g. an
-`update-script` was not created). Verification and any commits belong to a
-human (or to the explicit user request).
+`update-script` was not created), and state explicitly whether the spec builds
+from source or installs a precompiled binary — the latter must be the exception,
+with the reason given. Verification and any commits belong to a human (or to the
+explicit user request).
