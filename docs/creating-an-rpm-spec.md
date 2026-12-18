@@ -137,6 +137,13 @@ Notes:
   `scripts/add-changelog-to-specs` never touches it — just include it in the new
   spec).
 
+### Flutter packages
+
+For packages built with Flutter, AI agents must `unset CFLAGS CXXFLAGS` or
+`unset CFLAGS CXXFLAGS LDFLAGS` in the `%build` section (before `flutter build`),
+e.g. `packages/sly/sly.spec`, `packages/plezy/plezy.spec`,
+`packages/fladder/fladder.spec`, and `packages/mornye/mornye.spec`.
+
 ### Python packages
 
 See `packages/python-click/` and `packages/tlpui/`. Conventions:
