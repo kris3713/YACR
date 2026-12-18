@@ -43,6 +43,7 @@
 * `maddy`
 * `mantra`
 * `media-hoarder`
+* `mornye`
 * `naps2`
 * `noctis`
 * `oh-my-posh`
