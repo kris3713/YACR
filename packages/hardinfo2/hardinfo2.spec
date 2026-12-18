@@ -7,7 +7,7 @@
 %endif
 
 Name:           hardinfo2
-Version:        2.3.4
+Version:        2.3.7
 Release:        4%{?dist}
 Summary:        System Information and Benchmark for Linux Systems
 
