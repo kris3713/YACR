@@ -8,7 +8,7 @@
 %endif
 
 Name:           %(v='%{app_name}'; echo "${v,,}")
-Version:        1.18.0
+Version:        1.18.1
 Release:        1%{?dist}
 Summary:        A free tag editor for your music library
 
