@@ -1,7 +1,7 @@
 %global         debug_package %nil
 
 Name:           libunicode
-Version:        0.9.5
+Version:        0.10.0
 Release:        1%{?dist}
 Summary:        Modern C++20 Unicode Library
 
