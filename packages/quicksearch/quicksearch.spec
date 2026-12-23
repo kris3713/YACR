@@ -11,7 +11,7 @@
 %endif
 
 Name:           %(echo %altname | sed 's/_//')
-Version:        1.3.0
+Version:        1.4.0
 Release:        1%{?dist}
 Summary:        Find any file on your computer, as fast as you can type
 
