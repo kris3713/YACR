@@ -14,7 +14,7 @@
 %endif
 
 Name:           mornye
-Version:        5.5.5
+Version:        5.6.0
 Release:        1%{?dist}
 Summary:        Play, organize and download your music library
 
