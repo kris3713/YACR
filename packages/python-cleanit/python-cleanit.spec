@@ -1,7 +1,7 @@
 # Created by pyp2rpm-3.3.10
 %global         alt_pypi_name python3-%{srcname}
 %global         pypi_name %name
-%global         pypi_version 0.6.0
+%global         pypi_version 0.6.1
 %global         srcname cleanit
 
 Name:           python-%{srcname}
