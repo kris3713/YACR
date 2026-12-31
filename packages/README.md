@@ -31,7 +31,6 @@
 * `fladder`
 * `hardinfo2`
 * `harmonoid`
-* `hwinfo`
 * `jdsystemmonitor`
 * `jetbrains-toolbox`
 * `jopdf`
