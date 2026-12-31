@@ -2,7 +2,7 @@
 %global         debug_package %nil
 
 Name:           contour-terminal
-Version:        0.8.0.9335
+Version:        0.9.0
 Release:        1%{?dist}
 Summary:        Modern C++ Terminal Emulator
 
