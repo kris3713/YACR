@@ -8,7 +8,7 @@
 %endif
 
 Name:           oh-my-posh
-Version:        33.6.1
+Version:        33.7.0
 Release:        1%{?dist}
 Summary:        The most customisable and low-latency cross platform/shell prompt renderer
 

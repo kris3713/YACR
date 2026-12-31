@@ -8,7 +8,7 @@ Convert image-based Blu-ray subtitles (PGS) in .mkv,
 }
 
 Name:           python-%{srcname}
-Version:        0.5.0
+Version:        0.5.1
 Release:        1%{?dist}
 Summary:        Rip your PGS subtitles
 
