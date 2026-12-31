@@ -13,7 +13,7 @@
 %endif
 
 Name:           readest
-Version:        0.12.26
+Version:        0.12.36
 Release:        1%{?dist}
 Summary:        A free, open-source EPUB and PDF reader designed for deep, immersive reading
 
