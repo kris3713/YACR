@@ -35,6 +35,8 @@ BuildRequires:  (ffmpeg-devel or ffmpeg-free-devel)
 Requires:       glib2 gtk3 mpv-libs libsecret libgcc xz
 Requires:       gstreamer1 gstreamer1-plugins-base alsa-lib
 
+ExclusiveArch:  x86_64
+
 %description
 Mornye is an extension-driven music player and library manager. It plays
 local and network music, edits metadata, and fetches tracks and lyrics
