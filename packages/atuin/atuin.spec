@@ -45,6 +45,7 @@ rustup-init -y --no-modify-path \
 export PATH="$PATH:$CARGO_HOME/bin"
 
 # Build atuin
+export CARGO_PROFILE_DIST_PANIC=unwind
 cargo build "-j$(nproc)" --profile dist --target %build_target
 
 # # Generate a clean dependency graph
