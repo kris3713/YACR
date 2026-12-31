@@ -46,7 +46,9 @@ export PATH="$PATH:$CARGO_HOME/bin"
 
 # Build atuin
 export CARGO_PROFILE_DIST_PANIC=unwind
-cargo build "-j$(nproc)" --profile dist --target %build_target
+cargo build "-j$(nproc)" --profile dist \
+  --target %build_target \
+  -p %name
 
 # # Generate a clean dependency graph
 # cargo tree --workspace --edges 'no-build,no-dev,no-proc-macro' \
