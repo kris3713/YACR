@@ -1,3 +1,4 @@
+%global         __requires_exclude libunicode.*
 %global         head_name %%(echo %name | cut '-d-' -f1)
 %global         debug_package %nil
 
@@ -28,11 +29,10 @@ BuildRequires:  libxcb-devel
 BuildRequires:  fontconfig-devel
 BuildRequires:  freetype-devel
 BuildRequires:  harfbuzz-devel
-BuildRequires:  libxkbcommon-devel
+BuildRequires:  libxkbcommon-devel libxkbcommon-x11-devel
 BuildRequires:  libutempter-devel
 BuildRequires:  pkgconfig(libssh2)
 
-BuildRequires:  libunicode-devel
 BuildRequires:  cmake(boxed-cpp)
 BuildRequires:  cmake(reflection-cpp)
 
@@ -60,6 +60,7 @@ BuildRequires:  cmake(Qt6CorePrivate)
 BuildRequires:  cmake(Qt6WaylandClientPrivate)
 BuildRequires:  cmake(Qt6ShaderTools)
 BuildRequires:  wayland-devel
+BuildRequires:  rustup
 
 Requires:       qt6-qt5compat kf6-filesystem ncurses-term
 
@@ -73,10 +74,19 @@ for everyday use. It is aiming for power users with a modern feature mindset.
 
 
 %build
+export RUSTUP_HOME="$PWD/.rustup"
+export CARGO_HOME="$PWD/.cargo"
+rustup-init -y --no-modify-path \
+  --default-toolchain stable \
+  --target wasm32-wasip1
+export PATH="$PATH:$CARGO_HOME/bin"
+
+UNWANTED_ARGS='-Clink-arg=-specs=/usr/lib/rpm/redhat/redhat-package-notes'
+export RUSTFLAGS="$(echo '%{build_rustflags}' | sed -e "s|$UNWANTED_ARGS||")"
 %cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DCONTOUR_TESTING=ON \
-  -DCONTOUR_USE_CPM=OFF
+  -DCONTOUR_USE_CPM=ON
 %cmake_build
 
 
