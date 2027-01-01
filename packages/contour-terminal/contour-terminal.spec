@@ -60,7 +60,7 @@ BuildRequires:  cmake(Qt6CorePrivate)
 BuildRequires:  cmake(Qt6WaylandClientPrivate)
 BuildRequires:  cmake(Qt6ShaderTools)
 BuildRequires:  wayland-devel
-BuildRequires:  rustup
+BuildRequires:  rustup git
 
 Requires:       qt6-qt5compat kf6-filesystem ncurses-term
 
